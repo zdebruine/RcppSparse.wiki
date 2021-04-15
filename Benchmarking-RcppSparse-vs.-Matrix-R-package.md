@@ -88,7 +88,7 @@ Unit: microseconds
 ```
 
 
-### Colsums, Colmeans, Rowsums, Rowmeans
+## Colsums, Colmeans, Rowsums, Rowmeans
 
 **C++**
 ```{Cpp}
