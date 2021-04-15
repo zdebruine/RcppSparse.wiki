@@ -47,4 +47,4 @@ r3  . .    0.35 .    .
 r4  . .    .    .    .   
 r5  . .    .    .    .   
 ```
-Note that `Rcpp::dgCMatrix` is read-only. Once it is constructed, modification is not possible.
+Note that there are no methods for modifying values in `Rcpp::dgCMatrix`. Once it is constructed, you will have to either write your own methods to modify it or modify it in R.
