@@ -1,19 +1,18 @@
 `Rcpp::dgCMatrix` has several dedicated member functions.  The `const_iterator` class is discussed separately.
 
-### nrow() rows()
-Returns the number of rows
+Member functions:
+* Functions that return `Rcpp::NumericMatrix`: colSums(), rowSums(), colMeans(), rowMeans(), nonzeros()
+* Functions that return `int`: nrow(), rows(), ncol(), cols(), n_nonzero()
+* Functions that return `double`: sum()
 
-### ncol() cols()
-Returns the number of columns
+## Element access
+`(i, j)` or `.at(i, j)` Looks up a row/column index and returns a _double_, no bounds check.
 
-### 
+`i` and/or `j` may be either an _int_ or an _IntegerVector_, permitting non-contiguous subviews copied to a _NumericVector_ or _NumericMatrix_. There is no optimization for retrieving contiguous row/column subviews.
 
+`.col()` or `.row()` returns a _NumericVector_ corresponding to the marginal values.
 
-      int n_nonzero() { return x.size(); };
-        NumericVector& nonzeros() { return x; };
-        double sum() { return Rcpp::sum(x); };
+Elements may be directly accessed (and modified) by manipulating the underlying `i`, `p`, and `x` members (`Rcpp::IntegerVector`, `Rcpp::IntegerVector`, and `Rcpp::NumericVector`, respectively).
 
-
-
-`Rcpp::dgCMatrix` consists of three slots, `i`, `p`, and `x` which are `Rcpp::IntegerVector`, `Rcpp::IntegerVector`, and `Rcpp::NumericVector`, respectively. Thus, these vectors may be manipulated just as any other Rcpp vector.
+Note that all access is **read-only**. For write access and more complex manipulations/optimizations, see RcppArmadillo and RcppEigen.
 
