@@ -1,7 +1,6 @@
-### **Why you should use a zero-copy sparse matrix class**
-Simply, deep-copying consumes memory and time.
+Deep-copying consumes memory and time.
 
-Let's look at the cost of copying a 10000 x 10000 random sparse matrix into the RcppEigen and RcppArmadillo class.
+Consider the cost of copying a 10000 x 10000 random sparse matrix into the RcppEigen and RcppArmadillo sparse matrix classes.
 
 ```{Cpp}
 // [[Rcpp::depends(RcppArmadillo)]]
