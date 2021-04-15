@@ -17,3 +17,8 @@ Returns a _NumericVector_ corresponding to the marginal values.
 The above methods are copies of the values at the indicated indices. For write access and more complex manipulations/optimizations, see RcppArmadillo and RcppEigen.
 
 Elements may be directly accessed (and modified) by manipulating the underlying `i`, `p`, and `x` members (`Rcpp::IntegerVector`, `Rcpp::IntegerVector`, and `Rcpp::NumericVector`, respectively).
+
+## Marginal totals
+`.colSums()`, `.colMeans()`, `.rowSums()`, `.rowMeans()`
+
+##test
