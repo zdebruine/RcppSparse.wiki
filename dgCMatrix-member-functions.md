@@ -5,7 +5,18 @@ Member functions:
 * Functions that return `int`: nrow(), rows(), ncol(), cols(), n_nonzero()
 * Functions that return `double`: sum()
 
-## Element
+## _Rcpp::dgCMatrix::const_iterator_
+Iterators traverse over non-zero elements within the specified range or column.
+
+Member functions:
+`.begin()` iterator referring to first element
+`.end()` iterator referring to the past-the-end element
+`.begin_col(col_number)` iterator referring to the first element of the specified column
+`.end_col(col_number)` iterator referring to the past-the-end element of the specified column
+
+
+
+For efficient row iterators, see RcppArmadillo.
 
 ## Direct element access
 `(i, j)` or `.at(i, j)`
