@@ -2,11 +2,12 @@
 
 ### Using Rcpp::as
 
-Most commonly, an Rcpp function will simply receive a dgCMatrix from R
+Most commonly, an Rcpp function will simply receive a dgCMatrix from R as an argument.
 
 ```{Cpp}
-int func(Rcpp::dgCMatrix& mat){
-     mat.cols();
+// [[Rcpp::export]]
+void func(Rcpp::dgCMatrix& mat){
+     // do something
 }
 ```
 
