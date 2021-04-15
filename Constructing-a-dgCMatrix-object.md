@@ -16,19 +16,35 @@ In the above case, `Rcpp::as` handles the conversion from an S4 object to a C++ 
 
 It is also possible to construct an `Rcpp::dgCMatrix` from within C++.  You must specify `i`, `p`, and `x`, and the number of rows, values which correspond to the respective slots in an R `Matrix::dgCMatrix`.
 
+**C++**
 ```{Cpp}
-    // these vectors should contain values
-    Rcpp::IntegerVector i;
-    Rcpp::IntegerVector p;
-    Rcpp::NumericVector x;
-    int nrow;
-    Rcpp::dgCMatrix mat(i, p, x, nrow);
+//[[Rcpp::export]]
+Rcpp::dgCMatrix constructor(){
+  Rcpp::IntegerVector i = {0, 2, 0, 1, 1};
+  Rcpp::IntegerVector p = {0, 0, 1, 2, 4, 5};
+  Rcpp::NumericVector x = {0.41, 0.35, 0.84, 0.37, 0.26};
+  int nrow = 5;
+  // Rcpp::dgCMatrix mat(i, p, x, nrow);
+  
+  // dimnames may also be specified as a list of two character vectors
+  Rcpp::CharacterVector rownames = {"r1", "r2", "r3", "r4", "r5"};
+  Rcpp::CharacterVector colnames = {"c1", "c2", "c3", "c4", "c5"};
+  Rcpp::List dimnames = Rcpp::List::create(rownames, colnames);
+  Rcpp::dgCMatrix mat(i, p, x, nrow, dimnames);
 
-    // dimnames may also be specified as a list of two character vectors
-    Rcpp::CharacterVector rownames;
-    Rcpp::CharacterVector colnames;
-    Rcpp::List dimnames = Rcpp::List::create(rownames, colnames);
-    Rcpp::dgCMatrix mat(i, p, x, nrow, dimnames);
+  return mat;  
+}
 ```
 
+**R**
+```{R}
+> constructor()
+5 x 5 sparse Matrix of class "dgCMatrix"
+   c1   c2   c3   c4   c5
+r1  . 0.41 .    0.84 .   
+r2  . .    .    0.37 0.26
+r3  . .    0.35 .    .   
+r4  . .    .    .    .   
+r5  . .    .    .    .   
+```
 Note that `Rcpp::dgCMatrix` is read-only. Once it is constructed, modification is not possible.
