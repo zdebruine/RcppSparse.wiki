@@ -14,6 +14,6 @@ Looks up a row/column index and returns a _double_, no bounds check. `i` and/or 
 
 Returns a _NumericVector_ corresponding to the marginal values.
 
-Elements may be directly accessed (and modified) by manipulating the underlying `i`, `p`, and `x` members (`Rcpp::IntegerVector`, `Rcpp::IntegerVector`, and `Rcpp::NumericVector`, respectively).
+The above methods are copies of the values at the indicated indices. For write access and more complex manipulations/optimizations, see RcppArmadillo and RcppEigen.
 
-All access is **read-only**. For write access and more complex manipulations/optimizations, see RcppArmadillo and RcppEigen.
+Elements may be directly accessed (and modified) by manipulating the underlying `i`, `p`, and `x` members (`Rcpp::IntegerVector`, `Rcpp::IntegerVector`, and `Rcpp::NumericVector`, respectively).
