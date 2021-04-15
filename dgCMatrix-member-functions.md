@@ -6,13 +6,12 @@ Member functions:
 * Functions that return `double`: sum()
 
 ## Element access
-`(i, j)` or `.at(i, j)` Looks up a row/column index and returns a _double_, no bounds check.
+`(i, j)` or `.at(i, j)`
+Looks up a row/column index and returns a _double_, no bounds check. `i` and/or `j` may be an _int_ or an _IntegerVector_. This chains the `(i, j)` operator and returns a non-contiguous subview copied to a _NumericVector_ or _NumericMatrix_. There is no special optimization for retrieving contiguous row/column subviews.
 
-`i` and/or `j` may be either an _int_ or an _IntegerVector_, permitting non-contiguous subviews copied to a _NumericVector_ or _NumericMatrix_. There is no optimization for retrieving contiguous row/column subviews.
-
-`.col()` or `.row()` returns a _NumericVector_ corresponding to the marginal values.
+`.col()`, `.row()`
+Returns a _NumericVector_ corresponding to the marginal values.
 
 Elements may be directly accessed (and modified) by manipulating the underlying `i`, `p`, and `x` members (`Rcpp::IntegerVector`, `Rcpp::IntegerVector`, and `Rcpp::NumericVector`, respectively).
 
-Note that all access is **read-only**. For write access and more complex manipulations/optimizations, see RcppArmadillo and RcppEigen.
-
+All access is **read-only**. For write access and more complex manipulations/optimizations, see RcppArmadillo and RcppEigen.
