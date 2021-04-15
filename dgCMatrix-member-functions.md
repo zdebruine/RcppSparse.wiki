@@ -7,9 +7,11 @@ Member functions:
 
 ## Element access
 `(i, j)` or `.at(i, j)`
+
 Looks up a row/column index and returns a _double_, no bounds check. `i` and/or `j` may be an _int_ or an _IntegerVector_. This chains the `(i, j)` operator and returns a non-contiguous subview copied to a _NumericVector_ or _NumericMatrix_. There is no special optimization for retrieving contiguous row/column subviews.
 
 `.col()`, `.row()`
+
 Returns a _NumericVector_ corresponding to the marginal values.
 
 Elements may be directly accessed (and modified) by manipulating the underlying `i`, `p`, and `x` members (`Rcpp::IntegerVector`, `Rcpp::IntegerVector`, and `Rcpp::NumericVector`, respectively).
