@@ -1,16 +1,8 @@
-Some methods are implemented in `Rcpp::dgCMatrix` that are also implemented in the `Matrix` package.
+Element access and marginal totals is always faster in C++ using `Rcpp::dgCMatrix` than using R in the `Matrix` package.
 
-For simplicity, we will just use a 1000 x 1000 random square matrix that is 10% dense.
+For convenience, the microbenchmarks below use a single 1000 x 1000 random square matrix that is 10% dense. Results are comparable for other densities and sizes.
 
-```{Cpp}
-#include <RcppSparse.h>
-```
-
-```{R}
-library(microbenchmark)
-library(Matrix)
-mat <- rsparsematrix(1000, 1000, 0.1)
-```
+Not shown, but `Rcpp::dgCMatrix` element-wise access, iterators, and marginal totals are generally comparable to RcppArmadillo and RcppEigen performance after copying.
 
 ## Element access
 
@@ -18,6 +10,8 @@ Retrieve a single element at random, a random subset of 100 non-contiguous eleme
 
 **C++**
 ```{Cpp}
+#include <RcppSparse.h>
+
 //[[Rcpp::export]]
 double Rcpp_SingleElement(Rcpp::dgCMatrix& mat, int row, int col){
   return mat(row, col);
@@ -52,6 +46,10 @@ Rcpp::NumericVector Rcpp_Col(Rcpp::dgCMatrix& mat, int i){
 
 **R**
 ```{R}
+library(microbenchmark)
+library(Matrix)
+mat <- rsparsematrix(1000, 1000, 0.1)
+
 microbenchmark(
   "Rcpp_SingleElement" = Rcpp_SingleElement(mat, sample(1:1000, 1), sample(1:1000, 1)),
   "Matrix_SingleElement" = mat[sample(1:1000, 1), sample(1:1000, 1)],
@@ -88,7 +86,7 @@ Unit: microseconds
 ```
 
 
-## Colsums, Colmeans, Rowsums, Rowmeans
+## Marginal totals
 
 **C++**
 ```{Cpp}
@@ -117,6 +115,10 @@ Rcpp::NumericVector Rcpp_rowMeans(Rcpp::dgCMatrix& mat){
 
 **R**
 ```{R}
+library(microbenchmark)
+library(Matrix)
+mat <- rsparsematrix(1000, 1000, 0.1)
+
 microbenchmark(
   "Rcpp::colSums"    = Rcpp_colSums(mat),
   "Matrix::colSums"  = Matrix::colSums(mat),
