@@ -1,4 +1,5 @@
-### **Example: colSums()**
+Example demonstration of using the `const_iterator` class to compute colSums in C++ for a dgCMatrix.
+
 **test.cpp**
 ```{Cpp}
 #include <RcppSparse.h>
@@ -24,4 +25,17 @@ column_sums <- Rcpp_colSums(mat)
 # check if this result is equal to the Matrix colSums function
 all.equal(Matrix::colSums(mat), column_sums)
 # [1] TRUE
+```
+
+### Spoiler
+Note that `.colSums()` is a method for `Rcpp::dgCMatrix`, effectively using the above implementation.
+
+**test.cpp**
+```{Cpp}
+#include <RcppSparse.h>
+
+//[[Rcpp::export]]
+Rcpp::NumericMatrix Rcpp_colSums(Rcpp::dgCMatrix& mat){
+     return mat.colsums();
+}
 ```
