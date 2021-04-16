@@ -34,36 +34,32 @@ Forward iterators traverse over non-zero elements within the specified range wit
 * `!=`, `<` logical comparison of two iterators of the same class
 * `++` post-increment
 
-Note:
+### Notes:
 * There is no support for mixing-and-matching constant and non-constant iterators
 * Setting values to zero will not alter indexing. The matrix pointers are not adjusted.
 * Indices with zero values cannot be accessed as in RcppArmadillo or RcppEigen sparse matrix classes.
 * Generally avoid row iterators if possible, although this implementation is not inferior to RcppArmadillo or RcppEigen.
 
-Member functions:
-* `.begin()` iterator referring to first element
-* `.end()` iterator referring to the past-the-end element
-* `.begin_col(col_number)` iterator referring to the first element of the specified column
-* `.end_col(col_number)` iterator referring to the past-the-end element of the specified column
-* `.row()` the row of the current element
-* `.col()` the column of the current element (not very efficient, preferably this is known)
-* `*` or `.value()`, the value of the current index, i.e. (`*it`)
 
+## Element Access
+### Matrix Subviews
+`(i, j)` or `.at(i, j)` where `i` and `j` may be any combination of _int_ or _IntegerVector_ giving valid indices within the sparse matrix.
 
-For efficient row iterators, see RcppArmadillo.
+The above returns value copies of non-contiguous subviews copied to a _double_, _NumericVector_, or _NumericMatrix_, including zeros.
 
-## Direct element access
-`(i, j)` or `.at(i, j)`
-
-Looks up a row/column index and returns a _double_, no bounds check. `i` and/or `j` may be an _int_ or an _IntegerVector_. This chains the `(i, j)` operator and returns a non-contiguous subview copied to a _NumericVector_ or _NumericMatrix_. There is no special optimization for retrieving contiguous row/column subviews.
-
+### Marginal Views
 `.col()`, `.row()`
+Returns a _NumericVector_ corresponding to the marginal values, including zeros.
 
-Returns a _NumericVector_ corresponding to the marginal values.
+If you need write access to non-zero values in subviews, use sparse iterators. If this does not meet your needs, consider RcppArmadillo and RcppEigen.
 
-The above methods are copies of the values at the indicated indices. For write access and more complex manipulations/optimizations, see RcppArmadillo and RcppEigen.
+### Direct Access
+Elements may be directly accessed (and modified) by manipulating the underlying vectors:
+*`i` or `.innerIndexPtr()` is a referenced _IntegerVector_ giving pointers to row indices
+*`p` or `.outerIndexPtr()` is a referenced _IntegerVector_ giving pointers in `i` corresponding to the first non-zero element in each column.
+*`x` or `.nonzeros()` is a referenced _NumericVector_ giving non-zero values corresponding to rows in `i` and columns delineated by `p`.
 
-Elements may be directly accessed (and modified) by manipulating the underlying `i`, `p`, and `x` members (_IntegerVector_, _IntegerVector_, and _NumericVector_, respectively). For example, coefficient-wise operations on the entire matrix may be applied to `mat.x`, where `x` is a _NumericVector_.
+Note that the above organization scheme is identical to the `Matrix::dgCMatrix` class in R.
 
 ## Marginal totals
 `.colSums()`, `.colMeans()`, `.rowSums()`, `.rowMeans()`
