@@ -6,23 +6,33 @@ Member functions:
 * Functions that return `double`: sum()
 
 ## Iterators
-Iterators traverse over non-zero elements within the specified range or column, and offer either read/write (non-const) or read-only (const) access.
+Forward iterators traverse over non-zero elements within the specified range with either read-only (copy) or read/write (reference) access.
 
 ### Iterator classes:
-`::iterator`, `::col_iterator`, `::row_iterator`
-Forward iterator for read/write access to all elements, elements of a specific column, or elements of a specific row. Values passed by reference.
+* `::iterator` forward iterator traversing all non-zero elements, passes reference to each element for read/write access
+* `::const_iterator` passes copy of value of each element for read-only access.
+* `::col_iterator` read/write access to all non-zero elements of a given column
+* `::const_col_iterator` read-only
+* `::row_iterator` read/write access to all non-zero elements of a given row (not as efficient as col_iterator)
+* `::const_row_iterator` read-only
 
-`::const_iterator`, `::const_col_iterator`, `::const_row_iterator`
-Forward iterator for read-only access to elements. Values passed by copy.
+### Iterator constructors:
+* `.begin()`, `.end()`: returns read/write iterators at the first and last non-zero indices
+* `.const_begin()`, `.const_end()` returns const iterators at the first and last non-zero indices
+* `.begin_col(int)`, `.end_col(int)` returns read/write iterators at the first and last non-zero indices in a given column
+* `.const_begin_col(int)`, `.const_end_col(int)` returns const iterators at the first and last non-zero indices in a given column
+* `.begin_row(int)`, `.end_row(int)` returns read/write iterators at the first and last non-zero indices in a given row
+* `.const_begin_row(int)`, `.const_end_row(int)` returns const iterators at the first and last non-zero indices in a given row
 
 ### Member functions:
-(applies to all iterator classes)
 * `.value()` or `*`: non-zero value at index
 * `.row()`: row at index (fast)
 * `.col()`: col at index (slow if not using a column iterator)
+(applies to all iterator classes)
 
 ### Operators:
-`!=`, `<`, and `++` (between iterators of the same class)
+* `!=`, `<` logical comparison of two iterators of the same class
+* `++` post-increment
 
 Note:
 * There is no support for mixing-and-matching constant and non-constant iterators
