@@ -108,6 +108,18 @@ Elements may be directly accessed (and modified) by manipulating the underlying 
 
 Note that the above organization scheme is identical to the `Matrix::dgCMatrix` class in R.
 
+```{Cpp}
+Rcpp::IntegerVector indices = {0, 2, 0, 1, 1};
+A(1, 5);
+A(1, indices);
+A(indices, indices);
+A.rows(indices);
+
+// direct access (example, square all non-zero values in row 0)
+for(int ptr = 0; ptr < mat.n_nonzero(); ++ptr)
+     if(i[ptr] == 0) x[ptr] *= x[ptr];
+```
+
 ## Coefficient-wise operations
 `.abs()`, `.ceil()`, `.floor()`, `.round()`, `.sqrt()`, `.square()`, `.trunc()`
 
@@ -116,7 +128,21 @@ Note that the above organization scheme is identical to the `Matrix::dgCMatrix` 
 
 These member functions use iterators to sum marginal values and return _NumericVector_.
 
+```{Cpp}
+//[[Rcpp::export]]
+Rcpp::NumericVector Rcpp_rowSums(Rcpp::dgCMatrix& mat){
+     return mat.rowSums();
+}
+
+// which is equivalent to:
+Rcpp::NumericVector Rcpp_rowSums(Rcpp::dgCMatrix& mat){
+     Rcpp::NumericVector sums(mat.rows());
+     for(Rcpp::dgCMatrix::const_iterator it = mat.const_begin(); it < mat.const_end(); it++)
+          sums[it.row()] += it.value();
+     return sums;
+}
+```
 ## Cross-product
-`.crossprod()` 
+`.crossprod()`
 
 Returns the cross-product of the matrix as _NumericMatrix_ (matrix of column-wise dot products). If OpenMP is defined, column-wise parallelization is employed.
