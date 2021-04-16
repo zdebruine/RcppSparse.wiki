@@ -1,10 +1,20 @@
 `Rcpp::dgCMatrix` is native Rcpp namespace structure for Compressed-Sparse-Column (CSC) sparse matrices. It offers seamless zero-copy conversion by reference between R and C++ and back again and a suite of iterators and element-wise access functions that will suffice for most applications.
 
-## Class members
-At it's core, the dgCMatrix class is comprised of three vectors, corresponding exactly to slots in the dgCMatrix S4 class in the "Matrix" R package.
+See the benchmarks. _Rcpp::dgCMatrix_ sparse iterators are faster than Armadillo, and only slightly slower than Eigen.
+
+## When to use/not to use
+* Use when the overhead of a deep copy of your sparse matrix is unacceptable
+* Use when a copy of your very large matrix will not fit in memory
+* Do not use when you need to modify zero-valued indices or perform linear algebra operations
+* Do not use when you need a type other than _double_ (i.e. _float_), but note that the cost of computing in _double_ rather than _float_ may be balanced out by the overhead of copying the R _double_ type to _float_ (and possibly back again to R _double_).
+
+## Class structure
+The _Rcpp::dgCMatrix_ exactly corresponds to the dgCMatrix S4 class structure in the "Matrix" R package. There are three primary vectors:
 * `i`: row pointers for nonzeros (_Rcpp::IntegerVector_)
 * `p`: column pointers for row pointers (_Rcpp::IntegerVector_)
 * `x`: nonzeros (_Rcpp::NumericVector_)
+
+These vectors are public, but do not manipulate them directly unless you know what you are doing, as you may invalidate the S4 object.
 
 ## Rcpp::as and Rcpp::wrap
 `Rcpp::as` and `Rcpp::wrap` methods for `Rcpp::dgCMatrix` ensure seamless conversion of any _dgCMatrix_ passed to/from R to Rcpp.
