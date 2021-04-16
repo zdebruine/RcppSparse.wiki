@@ -51,11 +51,14 @@ microbenchmark(
 
 The overhead of copying this matrix to C++ in RcppArmadillo and RcppEigen is ~80 milliseconds on my desktop machine (there is actually no overhead copying back to R because these are doubles). In contrast, `Rcpp::dgcMatrix` is passed by reference, and therefore takes just a few microseconds.
 
-## Performance within C++
-After loading the sparse matrices into C++, we can compare the runtime for various operations in RcppArmadillo and RcppEigen. To do this, we will use `chrono`.
+## Iterator performance
+After loading the sparse matrices into C++, we can compare the performance of _Rcpp::dgCMatrix_ iterators to the counterparts in _arma::SpMat<double>_ and _Eigen::SparseMatrix<double>_.
+
+This must be done in C++ as the overhead of copying the matrix to/from R will interfere with the timing, and in this case we are only interested in the C++ runtime.
 
 **C++**
 ```{Cpp}
+// use std::chrono to time function runtime
 template<typename F, typename... Args>
 int funtime(F func, int rep, Args&&... args) {
     auto start = std::chrono::high_resolution_clock::now();
