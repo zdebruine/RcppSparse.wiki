@@ -8,19 +8,20 @@ Member functions:
 ## Iterators
 Iterators traverse over non-zero elements within the specified range or column, and offer either read/write (non-const) or read-only (const) access.
 
+### Iterator classes:
 `::iterator`, `::col_iterator`, `::row_iterator`
 Forward iterator for read/write access to all elements, elements of a specific column, or elements of a specific row. Values passed by reference.
 
 `::const_iterator`, `::const_col_iterator`, `::const_row_iterator`
 Forward iterator for read-only access to elements. Values passed by copy.
 
-Member functions:
-(applies to all iterators)
+### Member functions:
+(applies to all iterator classes)
 * `.value()` or `*`: non-zero value at index
 * `.row()`: row at index (fast)
 * `.col()`: col at index (slow if not using a column iterator)
 
-Operators:
+### Operators:
 `!=`, `<`, and `++` (between iterators of the same class)
 
 Note:
