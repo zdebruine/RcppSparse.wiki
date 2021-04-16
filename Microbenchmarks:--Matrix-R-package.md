@@ -1,9 +1,6 @@
-### tl;dr
-* Any operation or subview in C++ using Rcpp::dgCMatrix is always faster than the equivalent operation using R in the `Matrix` package (except for retrieving large non-contiguous subviews).
+**Conclusion**: Any operation or subview in C++ using Rcpp::dgCMatrix is always faster than the equivalent operation using R in the `Matrix` package (except for retrieving large non-contiguous subviews).
 
 For convenience, the microbenchmarks below use a single 1000 x 1000 random square matrix that is 10% dense. Results are comparable for other densities and sizes.
-
-Not shown, but `Rcpp::dgCMatrix` element-wise access, iterators, and marginal totals are generally comparable to RcppArmadillo and RcppEigen performance after copying.
 
 ## Element access
 
