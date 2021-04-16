@@ -6,7 +6,7 @@ At it's core, the dgCMatrix class is comprised of three vectors, corresponding e
 * `p`: column pointers for row pointers (_Rcpp::IntegerVector_)
 * `x`: nonzeros (_Rcpp::NumericVector_)
 
-## Rcpp as and wrap
+## Rcpp::as and Rcpp::wrap
 `Rcpp::as` and `Rcpp::wrap` methods for `Rcpp::dgCMatrix` ensure seamless conversion of any _dgCMatrix_ passed as an argument from R to an Rcpp function or from an Rcpp function to R.
 
 ```{Cpp}
@@ -16,8 +16,7 @@ Rcpp::dgCMatrix square_mat(Rcpp::dgCMatrix& mat){ // Seamless conversion to/from
 }
 ```
 
-## Copy
-`.copy()`
+## .copy()
 Any manipulation of an `Rcpp::dgCMatrix` will also affect the R object it points to, if it has been passed to C++ via `Rcpp::as`. `.copy()` returns a deep copy of the object (as is done in `Rcpp::as` for RcppArmadillo and RcppEigen sparse matrix classes) so that it no longer points to the original R object.
 
 ```{Cpp}
@@ -28,16 +27,16 @@ Rcpp::dgCMatrix square_mat(Rcpp::dgCMatrix& mat){
 }
 ```
 
-## Iterators
+## Sparse iterators
 Forward iterators traverse over non-zero elements within the specified range with either read-only (copy) or read/write (reference) access.
 
 ### Iterator classes:
 * `::iterator` forward iterator traversing all non-zero elements, passes reference to each element for read/write access
 * `::const_iterator` passes copy of value of each element for read-only access.
 * `::col_iterator` read/write access to all non-zero elements of a given column
-* `::const_col_iterator` read-only
+* `::const_col_iterator` read-only access to all non-zero elements of a given column
 * `::row_iterator` read/write access to all non-zero elements of a given row (not as efficient as col_iterator)
-* `::const_row_iterator` read-only
+* `::const_row_iterator` read-only to all non-zero elements of a given row
 
 ### Iterator constructors:
 * `.begin()`, `.end()`: returns read/write iterators at the first and last non-zero indices
@@ -58,20 +57,16 @@ Forward iterators traverse over non-zero elements within the specified range wit
 * `++` post-increment
 
 ### Notes:
-* There is no support for mixing-and-matching constant and non-constant iterators
 * Setting values to zero will not alter indexing. The matrix pointers are not adjusted.
 * Indices with zero values cannot be accessed as in RcppArmadillo or RcppEigen sparse matrix classes.
 * Generally avoid row iterators if possible, although this implementation is not inferior to RcppArmadillo or RcppEigen.
+* There is no support for mixing-and-matching constant and non-constant iterators
 
 ```{Cpp}
 //[[Rcpp::export]]
 void print_mat(Rcpp::dgCMatrix& mat){     
      for(Rcpp::dgCMatrix::const_iterator it = mat.const_begin(); it != X.const_end(); ++it){
-          Rprintf("row: %5d, col: %5d, val: %5d \n", 
-            it.row(), 
-            it.col(), 
-            (*it)
-         );
+          Rprintf("row: %5d, col: %5d, val: %5d \n", it.row(), it.col(), (*it));
      }
 }
 
@@ -125,9 +120,6 @@ for(int ptr = 0; ptr < mat.n_nonzero(); ++ptr)
      if(i[ptr] == 0) x[ptr] *= x[ptr];
 ```
 
-## Coefficient-wise operations
-`.abs()`, `.ceil()`, `.floor()`, `.round()`, `.sqrt()`, `.square()`, `.trunc()`
-
 ## Marginal totals
 `.colSums()`, `.colMeans()`, `.rowSums()`, `.rowMeans()`
 
@@ -147,7 +139,10 @@ Rcpp::NumericVector Rcpp_rowSums(Rcpp::dgCMatrix& mat){
      return sums;
 }
 ```
-## Cross-product
-`.crossprod()`
 
+## Coefficient-wise operations
+`.abs()`, `.ceil()`, `.floor()`, `.round()`, `.sqrt()`, `.square()`, `.trunc()`
+
+
+## .crossprod()
 Returns the cross-product of the matrix as _NumericMatrix_ (matrix of column-wise dot products). If OpenMP is defined, column-wise parallelization is employed.
