@@ -5,6 +5,9 @@ Member functions:
 * Functions that return `int`: nrow(), rows(), ncol(), cols(), n_nonzero()
 * Functions that return `double`: sum()
 
+## Rcpp as and wrap
+`Rcpp::as` and `Rcpp::wrap` methods for `Rcpp::dgCMatrix` ensure conversion of any _dgCMatrix_ passed as an argument from R to an Rcpp function or from an Rcpp function to R. The `Matrix` R library must be loaded.
+
 ## Copy
 `.copy()`: Any operation on an `Rcpp::dgCMatrix` affects the R object it points to, if it has been passed to C++ via `Rcpp::as`. This method returns a deep copy of the object (as is done in `Rcpp::as` for RcppArmadillo and RcppEigen sparse matrix classes) so that it no longer points to the original R object.
 
