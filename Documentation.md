@@ -1,6 +1,6 @@
-`Rcpp::dgCMatrix` is native Rcpp namespace structure for Compressed-Sparse-Column (CSC) sparse matrices. It offers seamless zero-copy conversion by reference between R and C++ and back again. Sparse iterators for read-only or read/write access are available for access to all elements in the matrix or row/column of the matrix. The performance of _Rcpp::dgCMatrix_ iterators are at least as fast as RcppArmadillo and nearly as fast as RcppEigen.
+`Rcpp::dgCMatrix` is native Rcpp namespace structure for Compressed-Sparse-Column (CSC) sparse matrices. It offers seamless zero-copy conversion by reference between R and C++ and back again. Sparse iterators for read-only or read/write access are available for access to all elements in the matrix or row/column of the matrix.
 
-See the benchmarks. _Rcpp::dgCMatrix_ sparse iterators are faster than Armadillo, and only slightly slower than Eigen.
+**Speed**: See the benchmarks. _Rcpp::dgCMatrix_ sparse iterators are faster than Armadillo, and only slightly slower than Eigen.  _Rcpp::dgCMatrix_ is almost universally faster than equivalent R "Matrix" package operations.
 
 ## When to use/not to use
 * Use when the overhead of a deep copy of your sparse matrix is unacceptable
