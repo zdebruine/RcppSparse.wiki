@@ -111,10 +111,12 @@ mat <- rsparsematrix(10000, 1000, 0.1)
 cpp_benchmark(mat, mat, mat, 100)
 ```
 
-**Results:**
+**Results:** (in milliseconds after 100 repetitions)
 ```{R}
 colSums: 
-      Rcpp::dgCMatrix        160
-          arma::SpMat        197
-  Eigen::SparseMatrix        150
+      Rcpp::dgCMatrix       1639
+          arma::SpMat       2010
+  Eigen::SparseMatrix       1507
 ```
+
+The dgCMatrix iterator outperforms Armadillo, likely because range-checking is not performed. However, it slightly underperforms Eigen's InnerIterator, a special rendition of iterator that uses a boolean range check to avoid an extra post-increment and runs logical comparisons between iterators and primitive types, not iterators and iterators. This collectively facilitates better compiler optimization.
