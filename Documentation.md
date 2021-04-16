@@ -26,6 +26,41 @@ sum(mat) / sum1
 # [1] 2
 ```
 
+## Constructors
+In addition to passing a dgCMatrix from R to C++ via Rcpp, _Rcpp::dgCMatrix_ may be constructed in C++. You must specify `i`, `p`, and `x`, and the number of rows, values which correspond to the respective slots in an R `Matrix::dgCMatrix`.
+
+**C++**
+```{Cpp}
+//[[Rcpp::export]]
+Rcpp::dgCMatrix constructor_example(){
+  Rcpp::IntegerVector i = {0, 2, 0, 1, 1};
+  Rcpp::IntegerVector p = {0, 0, 1, 2, 4, 5};
+  Rcpp::NumericVector x = {0.41, 0.35, 0.84, 0.37, 0.26};
+  int nrow = 5;
+  // Rcpp::dgCMatrix mat(i, p, x, nrow);
+  
+  // dimnames may also be specified as a list of two character vectors
+  Rcpp::CharacterVector rownames = {"r1", "r2", "r3", "r4", "r5"};
+  Rcpp::CharacterVector colnames = {"c1", "c2", "c3", "c4", "c5"};
+  Rcpp::List dimnames = Rcpp::List::create(rownames, colnames);
+  Rcpp::dgCMatrix mat(i, p, x, nrow, dimnames);
+
+  return mat;  
+}
+```
+
+**R**
+```{R}
+> constructor_example()
+5 x 5 sparse Matrix of class "dgCMatrix"
+   c1   c2   c3   c4   c5
+r1  . 0.41 .    0.84 .   
+r2  . .    .    0.37 0.26
+r3  . .    0.35 .    .   
+r4  . .    .    .    .   
+r5  . .    .    .    .   
+```
+
 ## .copy()
 Because Rcpp objects are references to R objects existing in memory, any manipulation of an `Rcpp::dgCMatrix` that has been passed to C++ via `Rcpp::as` will also affect the R object it points to. `.copy()` creates a deep copy of the object (as is done in `Rcpp::as` for RcppArmadillo and RcppEigen sparse matrix classes) so that operations on the returned object will no longer alter the original R object.
 
