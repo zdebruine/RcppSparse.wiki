@@ -1,12 +1,7 @@
-`Rcpp::dgCMatrix` has several dedicated member functions.  The `const_iterator` class is discussed separately.
-
-Member functions:
-* Functions that return `Rcpp::NumericMatrix`: colSums(), rowSums(), colMeans(), rowMeans(), nonzeros()
-* Functions that return `int`: nrow(), rows(), ncol(), cols(), n_nonzero()
-* Functions that return `double`: sum()
+`Rcpp::dgCMatrix` is a C++ sparse matrix class that extends the Rcpp namespace to provide a native Rcpp structure for Compressed-Sparse-Column (CSC) format as realized in the "Matrix" R package class `dgCMatrix`.
 
 ## Rcpp as and wrap
-`Rcpp::as` and `Rcpp::wrap` methods for `Rcpp::dgCMatrix` ensure conversion of any _dgCMatrix_ passed as an argument from R to an Rcpp function or from an Rcpp function to R. The `Matrix` R library must be loaded.
+`Rcpp::as` and `Rcpp::wrap` methods for `Rcpp::dgCMatrix` ensure seamless conversion of any _dgCMatrix_ passed as an argument from R to an Rcpp function or from an Rcpp function to R.
 
 ## Copy
 `.copy()`: Any operation on an `Rcpp::dgCMatrix` affects the R object it points to, if it has been passed to C++ via `Rcpp::as`. This method returns a deep copy of the object (as is done in `Rcpp::as` for RcppArmadillo and RcppEigen sparse matrix classes) so that it no longer points to the original R object.
