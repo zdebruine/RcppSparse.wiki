@@ -1,4 +1,10 @@
-`Rcpp::dgCMatrix` is a C++ sparse matrix class that extends the Rcpp namespace to provide a native Rcpp structure for Compressed-Sparse-Column (CSC) format as realized in the "Matrix" R package class `dgCMatrix`.
+`Rcpp::dgCMatrix` is native Rcpp namespace structure for Compressed-Sparse-Column (CSC) sparse matrices. It offers seamless zero-copy conversion by reference between R and C++ and back again and a suite of iterators and element-wise access functions that will suffice for most applications.
+
+## Class members
+At it's core, the dgCMatrix class is comprised of three vectors, corresponding exactly to slots in the dgCMatrix S4 class in the "Matrix" R package.
+* `i`: row pointers for nonzeros (_Rcpp::IntegerVector_)
+* `p`: column pointers for row pointers (_Rcpp::IntegerVector_)
+* `x`: nonzeros (_Rcpp::NumericVector_)
 
 ## Rcpp as and wrap
 `Rcpp::as` and `Rcpp::wrap` methods for `Rcpp::dgCMatrix` ensure seamless conversion of any _dgCMatrix_ passed as an argument from R to an Rcpp function or from an Rcpp function to R.
@@ -57,7 +63,6 @@ Forward iterators traverse over non-zero elements within the specified range wit
 * Indices with zero values cannot be accessed as in RcppArmadillo or RcppEigen sparse matrix classes.
 * Generally avoid row iterators if possible, although this implementation is not inferior to RcppArmadillo or RcppEigen.
 
-**Examples:**
 ```{Cpp}
 //[[Rcpp::export]]
 void print_mat(Rcpp::dgCMatrix& mat){     
