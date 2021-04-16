@@ -3,10 +3,23 @@
 ## Rcpp as and wrap
 `Rcpp::as` and `Rcpp::wrap` methods for `Rcpp::dgCMatrix` ensure seamless conversion of any _dgCMatrix_ passed as an argument from R to an Rcpp function or from an Rcpp function to R.
 
-## Copy
-`.copy()`: Any operation on an `Rcpp::dgCMatrix` affects the R object it points to, if it has been passed to C++ via `Rcpp::as`. This method returns a deep copy of the object (as is done in `Rcpp::as` for RcppArmadillo and RcppEigen sparse matrix classes) so that it no longer points to the original R object.
+```{Cpp}
+//[[Rcpp::export]]
+Rcpp::dgCMatrix square_mat(Rcpp::dgCMatrix& mat){ // Seamless conversion to/from R
+     return mat.square();                         // changes the R object too!
+}
+```
 
-**Note**: Rcpp objects such as _NumericVector_ are references to R objects. _dgCMatrix_ is built from these Rcpp object classes.
+## Copy
+`.copy()`
+Any manipulation of an `Rcpp::dgCMatrix` will also affect the R object it points to, if it has been passed to C++ via `Rcpp::as`. `.copy()` returns a deep copy of the object (as is done in `Rcpp::as` for RcppArmadillo and RcppEigen sparse matrix classes) so that it no longer points to the original R object.
+
+```{Cpp}
+//[[Rcpp::export]]
+Rcpp::dgCMatrix square_mat(Rcpp::dgCMatrix& mat){
+     Rcpp::dgCMatrix mat2 = mat.copy();           // consumes memory and time
+     return mat2.square();                        // does not change the R object!
+}
 
 ## Iterators
 Forward iterators traverse over non-zero elements within the specified range with either read-only (copy) or read/write (reference) access.
@@ -43,6 +56,36 @@ Forward iterators traverse over non-zero elements within the specified range wit
 * Indices with zero values cannot be accessed as in RcppArmadillo or RcppEigen sparse matrix classes.
 * Generally avoid row iterators if possible, although this implementation is not inferior to RcppArmadillo or RcppEigen.
 
+**Examples:**
+```{Cpp}
+//[[Rcpp::export]]
+void print_mat(Rcpp::dgCMatrix& mat){     
+     for(Rcpp::dgCMatrix::const_iterator it = mat.const_begin(); it != X.const_end(); ++it){
+          Rprintf("row: %5d, col: %5d, val: %5d \n", 
+            it.row(), 
+            it.col(), 
+            (*it)
+         );
+     }
+}
+
+// example of read-only access: dot product between a sparse column and dense vector
+//[[Rcpp::export]]
+double sparse_dot(Rcpp::dgCMatrix& mat, Rcpp::NumericVector& vec, int col){
+     double dot_product = 0;
+     for(Rcpp::dgCMatrix::const_col_iterator it = mat.const_col_begin(col); it < mat.const_col_end(col); it++){
+          dot_product += (*it) * vec[it.row()];
+     }
+     return dot_product;
+}
+
+// example of write access: multiply each sparse column by a dense vector
+//[[Rcpp::export]]
+void multiply_by_vec(Rcpp::dgCMatrix& mat, Rcpp::NumericVector& vec){
+     for(Rcpp::dgCMatrix::iterator it = mat.begin(); it < mat.end(); it++)
+          (*it) *= vec[it.row()];
+}
+```
 
 ## Element Access
 ### Matrix Subviews
