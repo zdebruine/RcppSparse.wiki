@@ -6,6 +6,7 @@ Member functions:
 * Functions that return `double`: sum()
 
 ## Iterators
+* ::iterator
 `Rcpp::dgCMatrix::const_iterator`
 The read-only const iterator traverses over non-zero elements within the specified range or column.
 
