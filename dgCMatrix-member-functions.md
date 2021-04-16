@@ -6,9 +6,28 @@ Member functions:
 * Functions that return `double`: sum()
 
 ## Iterators
-* ::iterator
-`Rcpp::dgCMatrix::const_iterator`
-The read-only const iterator traverses over non-zero elements within the specified range or column.
+Iterators traverse over non-zero elements within the specified range or column, and offer either read/write (non-const) or read-only (const) access.
+
+`::iterator`, `::col_iterator`, `::row_iterator`
+Forward iterator for read/write access to all elements, elements of a specific column, or elements of a specific row. Values passed by reference.
+
+`::const_iterator`, `::const_col_iterator`, `::const_row_iterator`
+Forward iterator for read-only access to elements. Values passed by copy.
+
+Member functions:
+(applies to all iterators)
+* `.value()` or `*`: non-zero value at index
+* `.row()`: row at index (fast)
+* `.col()`: col at index (slow if not using a column iterator)
+
+Operators:
+`!=`, `<`, and `++` (between iterators of the same class)
+
+Note:
+* There is no support for mixing-and-matching constant and non-constant iterators
+* Setting values to zero will not alter indexing. The matrix pointers are not adjusted.
+* Indices with zero values cannot be accessed as in RcppArmadillo or RcppEigen sparse matrix classes.
+* Generally avoid row iterators if possible, although this implementation is not inferior to RcppArmadillo or RcppEigen.
 
 Member functions:
 * `.begin()` iterator referring to first element
