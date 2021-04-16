@@ -27,7 +27,7 @@ sum(mat) / sum1
 ```
 
 ## .copy()
-Any manipulation of an `Rcpp::dgCMatrix` will also affect the R object it points to, if it has been passed to C++ via `Rcpp::as`. `.copy()` returns a deep copy of the object (as is done in `Rcpp::as` for RcppArmadillo and RcppEigen sparse matrix classes) so that it no longer points to the original R object.
+Because Rcpp objects are references to R objects existing in memory, any manipulation of an `Rcpp::dgCMatrix` that has been passed to C++ via `Rcpp::as` will also affect the R object it points to. `.copy()` creates a deep copy of the object (as is done in `Rcpp::as` for RcppArmadillo and RcppEigen sparse matrix classes) so that operations on the returned object will no longer alter the original R object.
 
 ```{Cpp}
 //[[Rcpp::export]]
