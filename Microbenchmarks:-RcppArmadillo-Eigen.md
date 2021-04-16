@@ -1,4 +1,3 @@
-## Summary
 * _Rcpp::dgCMatrix_ is passed by reference from R to C++ while RcppArmadillo/Eigen sparse matrices are created by a deep copy, creating significant overhead.
 * _Rcpp::dgCMatrix_ sparse iterators are faster than _arma::SpMat<double>_ and slightly slower than _Eigen::SparseMatrix<double>_ iterators.
 
