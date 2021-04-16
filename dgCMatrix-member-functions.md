@@ -18,7 +18,7 @@ Any manipulation of an `Rcpp::dgCMatrix` will also affect the R object it points
 //[[Rcpp::export]]
 Rcpp::dgCMatrix square_mat(Rcpp::dgCMatrix& mat){
      Rcpp::dgCMatrix mat2 = mat.copy();           // consumes memory and time
-     return mat2.square();                        // does not change the R object!
+     return mat2.square();                        // does not change the original R object!
 }
 ```
 
