@@ -20,6 +20,7 @@ Rcpp::dgCMatrix square_mat(Rcpp::dgCMatrix& mat){
      Rcpp::dgCMatrix mat2 = mat.copy();           // consumes memory and time
      return mat2.square();                        // does not change the R object!
 }
+```
 
 ## Iterators
 Forward iterators traverse over non-zero elements within the specified range with either read-only (copy) or read/write (reference) access.
