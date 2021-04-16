@@ -7,13 +7,23 @@ At it's core, the dgCMatrix class is comprised of three vectors, corresponding e
 * `x`: nonzeros (_Rcpp::NumericVector_)
 
 ## Rcpp::as and Rcpp::wrap
-`Rcpp::as` and `Rcpp::wrap` methods for `Rcpp::dgCMatrix` ensure seamless conversion of any _dgCMatrix_ passed as an argument from R to an Rcpp function or from an Rcpp function to R.
+`Rcpp::as` and `Rcpp::wrap` methods for `Rcpp::dgCMatrix` ensure seamless conversion of any _dgCMatrix_ passed to/from R to Rcpp.
 
+**C++:**
 ```{Cpp}
 //[[Rcpp::export]]
 Rcpp::dgCMatrix square_mat(Rcpp::dgCMatrix& mat){ // Seamless conversion to/from R
      return mat.square();                         // changes the R object too!
 }
+```
+**R:**
+```{R}
+library(Matrix)
+mat <- rsparsematrix(1000, 1000, 0.1)
+sum1 <- sum(mat)
+square_mat(mat)
+sum(mat) / sum1
+# [1] 2
 ```
 
 ## .copy()
