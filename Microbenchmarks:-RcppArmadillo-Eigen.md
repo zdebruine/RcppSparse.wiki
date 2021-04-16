@@ -1,6 +1,6 @@
-_Rcpp::dgCMatrix_ is passed by reference from R to C++ while RcppArmadillo/Eigen sparse matrices are created by a deep copy.
-
-This makes it impossible to microbenchmark C++ operations from R without accounting for copy time. Thus, we first show how much overhead a deep copy causes, and then use `chrono` to benchmark the C++ runtimes.
+##tl;dr
+* _Rcpp::dgCMatrix_ is passed by reference from R to C++ while RcppArmadillo/Eigen sparse matrices are created by a deep copy, creating significant overhead.
+* _Rcpp::dgCMatrix_ sparse iterators are faster than _arma::SpMat<double>_ and slightly slower than _Eigen::SparseMatrix<double>_ iterators.
 
 ## Overhead of deep-copy
 
