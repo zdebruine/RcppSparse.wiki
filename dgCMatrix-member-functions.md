@@ -5,6 +5,11 @@ Member functions:
 * Functions that return `int`: nrow(), rows(), ncol(), cols(), n_nonzero()
 * Functions that return `double`: sum()
 
+## Copy
+`.copy()`: Any operation on an `Rcpp::dgCMatrix` affects the R object it points to, if it has been passed to C++ via `Rcpp::as`. This method returns a deep copy of the object (as is done in `Rcpp::as` for RcppArmadillo and RcppEigen sparse matrix classes) so that it no longer points to the original R object.
+
+**Note**: Rcpp objects such as _NumericVector_ are references to R objects. _dgCMatrix_ is built from these Rcpp object classes.
+
 ## Iterators
 Forward iterators traverse over non-zero elements within the specified range with either read-only (copy) or read/write (reference) access.
 
@@ -43,13 +48,13 @@ Forward iterators traverse over non-zero elements within the specified range wit
 
 ## Element Access
 ### Matrix Subviews
-`(i, j)` or `.at(i, j)` where `i` and `j` may be any combination of _int_ or _IntegerVector_ giving valid indices within the sparse matrix.
+`(i, j)` where `i` and `j` may be any combination of _int_ or _IntegerVector_ giving valid indices within the sparse matrix.
 
 The above returns value copies of non-contiguous subviews copied to a _double_, _NumericVector_, or _NumericMatrix_, including zeros.
 
-### Marginal Views
-`.col()`, `.row()`
-Returns a _NumericVector_ corresponding to the marginal values, including zeros.
+### Dense Marginal Views
+`.col()`, `.row()`, `.cols()`, `.rows()`
+Returns a _NumericVector_ or _NumericMatrix_ corresponding to the marginal values, including zeros.
 
 If you need write access to non-zero values in subviews, use sparse iterators. If this does not meet your needs, consider RcppArmadillo and RcppEigen.
 
@@ -60,6 +65,9 @@ Elements may be directly accessed (and modified) by manipulating the underlying 
 *`x` or `.nonzeros()` is a referenced _NumericVector_ giving non-zero values corresponding to rows in `i` and columns delineated by `p`.
 
 Note that the above organization scheme is identical to the `Matrix::dgCMatrix` class in R.
+
+## Coefficient-wise operations
+`.abs()`, `.ceil()`, `.floor()`, `.round()`, `.sqrt()`, `.square()`, `.trunc()`
 
 ## Marginal totals
 `.colSums()`, `.colMeans()`, `.rowSums()`, `.rowMeans()`
